@@ -36,7 +36,7 @@ function Categories({ selectedCategory, setSelectedCategory }) {
             className="category-select-label"
             htmlFor="food-category"
           >
-            CATEGORY
+            CATEGORIES
           </label>
 
           <div className="category-select-control">

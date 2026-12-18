@@ -5,6 +5,7 @@ import {
     createOrder,
     getCustmorOrders,
     getAllOrders,
+    getOrderStatistics,
     updateOrderStatus
 } from "../controllers/order.controller.js";
 
@@ -27,6 +28,9 @@ router.get("/my-orders", customerMiddleware, getCustmorOrders);
 // ==========================================
 // ADMIN ROUTES
 // ==========================================
+
+// Get order statistics
+router.get("/statistics", adminMiddleware, getOrderStatistics);
 
 // Get all customer orders
 router.get("/", adminMiddleware, getAllOrders);

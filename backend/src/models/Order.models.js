@@ -33,6 +33,7 @@ const orderSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
+
     customer: {
       fullName: { type: String, required: true },
       phone: { type: String, required: true },
@@ -41,6 +42,7 @@ const orderSchema = new mongoose.Schema(
       city: { type: String, required: true },
       notes: { type: String, default: "" },
     },
+
     items: {
       type: [orderItemSchema],
       required: true,
@@ -49,11 +51,13 @@ const orderSchema = new mongoose.Schema(
         message: "An order must contain at least one item.",
       },
     },
+
     total: {
       type: Number,
       required: true,
       min: 0,
     },
+
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -65,22 +69,31 @@ const orderSchema = new mongoose.Schema(
       enum: ["Cash on Delivery", "Stripe Demo"],
       default: "Cash on Delivery",
     },
+
     status: {
       type: String,
-      enum: ["Pending", "Confirmed", "Preparing", "Dispatched", "Delivered", "Cancelled"],
+      enum: [
+        "Pending",
+        "Confirmed",
+        "Preparing",
+        "Dispatched",
+        "Delivered",
+        "Cancelled",
+      ],
       default: "Pending",
     },
-    paymentStatus: {
-     type: String,
-     enum: ["Unpaid", "Paid", "Failed"],
-     default: "Unpaid",
-    },
-    
 
+    paymentStatus: {
+      type: String,
+      enum: ["Unpaid", "Paid", "Failed"],
+      default: "Unpaid",
+    },
   },
   { timestamps: true }
 );
 
-const Order = mongoose.model("Order", orderSchema);
+// Prevent OverwriteModelError
+const Order =
+  mongoose.models.Order || mongoose.model("Order", orderSchema);
 
 export default Order;

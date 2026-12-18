@@ -1,3 +1,4 @@
+
 /* =========================================
    FOODHUB ADMIN DASHBOARD
    Professional Dashboard Design
@@ -5,7 +6,11 @@
 
 .admin-layout {
   display: flex;
-  min-height: 100vh;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
   background: #f4f7f4;
   color: #26382d;
   font-family: Arial, sans-serif;
@@ -37,14 +42,15 @@
 ========================================= */
 
 .admin-sidebar {
-  position: sticky;
-  top: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   width: 250px;
-  height: 100vh;
+  height: 100%;
+  min-height: 0;
   padding: 28px 18px 20px;
+  overflow-x: hidden;
   overflow-y: auto;
   background: #173e2d;
   color: #ffffff;
@@ -134,13 +140,19 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   min-height: 47px;
   padding: 0 13px;
   color: #d9e7dc;
   text-decoration: none;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 500;
+  border: none;
   border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -161,9 +173,6 @@
 .sidebar-link.active {
   background: #28784d;
   box-shadow: inset 3px 0 #a5d7af;
-}
-
-.sidebar-link.active {
   font-weight: 700;
 }
 
@@ -316,7 +325,33 @@
 .admin-main {
   flex: 1;
   min-width: 0;
+  min-height: 0;
+  height: 100%;
   padding: 32px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+/* Main content scrollbar */
+
+.admin-main::-webkit-scrollbar {
+  width: 7px;
+}
+
+.admin-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-main::-webkit-scrollbar-thumb {
+  background: #cbd8ce;
+  border-radius: 10px;
+}
+
+.admin-main::-webkit-scrollbar-thumb:hover {
+  background: #9caf9f;
 }
 
 .orders-page-toolbar {
@@ -643,6 +678,11 @@
 @media (max-width: 700px) {
   .admin-layout {
     display: block;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
   }
 
   .admin-sidebar {
@@ -740,7 +780,13 @@
   }
 
   .admin-main {
+    width: 100%;
+    height: auto;
+    min-height: 0;
     padding: 23px 16px;
+    overflow: visible;
+    scrollbar-gutter: auto;
+    scroll-behavior: auto;
   }
 
   .admin-topbar {
@@ -832,13 +878,4 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-}
-
-.sidebar-link {
-  width: 100%;
-  border: none;
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
 }

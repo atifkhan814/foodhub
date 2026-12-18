@@ -7,8 +7,9 @@
     position: fixed;
     right: 28px;
     bottom: 25px;
-    z-index: 999;
+    z-index: 9999;
     font-family: inherit;
+    max-width: calc(100vw - 56px);
 }
 
 /* ==============================
@@ -52,9 +53,10 @@
 ================================ */
 
 .customer-chat-window {
-    width: 370px;
+    width: min(370px, calc(100vw - 56px));
     height: 540px;
-    max-height: calc(100dvh - 45px);
+    max-height: calc(100dvh - 100px);
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -83,18 +85,23 @@
 
 .customer-chat-header {
     min-height: 82px;
+    width: 100%;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 15px 19px;
     background: #263c30;
     color: #ffffff;
+    flex-shrink: 0;
 }
 
 .customer-chat-header-info {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
+    flex: 1;
 }
 
 .customer-chat-avatar {
@@ -128,6 +135,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     border: none;
     border-radius: 8px;
     background: transparent;
@@ -146,6 +154,7 @@
 
 .customer-chat-messages {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -280,6 +289,8 @@
     padding: 12px 14px;
     border-top: 1px solid #e9eeea;
     background: #ffffff;
+    box-sizing: border-box;
+    flex-shrink: 0;
 }
 
 .customer-chat-input-area input {
@@ -347,6 +358,7 @@
     .customer-chat {
         right: 18px;
         bottom: 18px;
+        max-width: calc(100vw - 36px);
     }
 
     .customer-chat-toggle {
@@ -356,8 +368,8 @@
 
     .customer-chat-window {
         width: min(370px, calc(100vw - 36px));
-        height: min(540px, calc(100dvh - 36px));
-        max-height: calc(100dvh - 36px);
+        height: 540px;
+        max-height: calc(100dvh - 80px);
     }
 }
 
@@ -367,12 +379,13 @@
     .customer-chat {
         right: 12px;
         bottom: 12px;
+        max-width: calc(100vw - 24px);
     }
 
     .customer-chat-window {
         width: calc(100vw - 24px);
-        height: calc(100dvh - 24px);
-        max-height: calc(100dvh - 24px);
+        height: 540px;
+        max-height: calc(100dvh - 48px);
     }
 
     .customer-chat-header {
@@ -388,7 +401,9 @@
     }
 }
 
-/* Reduced motion accessibility */
+/* ==============================
+   REDUCED MOTION ACCESSIBILITY
+================================ */
 
 @media (prefers-reduced-motion: reduce) {
     .customer-chat-window {

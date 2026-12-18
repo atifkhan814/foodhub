@@ -1,7 +1,7 @@
 
 import mongoose from "mongoose";
 import Food from "../models/Food.models.js";
-import Order from "../models/order.models.js";
+import Order from "../models/Order.models.js";
 
 // Create a new customer order
 export const createOrder = async (req, res) => {
@@ -197,6 +197,62 @@ export const getAllOrders = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to fetch all orders.",
+    });
+  }
+};
+
+
+// Get order statistics (Admin)
+export const getOrderStatistics = async (req, res) => {
+  try {
+    const [statistics] = await Order.aggregate([
+      {
+        $group: {
+          _id: null,
+          totalOrders: { $sum: 1 },
+          pendingOrders: {
+            $sum: {
+              $cond: [{ $eq: ["$status", "Pending"] }, 1, 0],
+            },
+          },
+          completedOrders: {
+            $sum: {
+              $cond: [{ $eq: ["$status", "Delivered"] }, 1, 0],
+            },
+          },
+          cancelledOrders: {
+            $sum: {
+              $cond: [{ $eq: ["$status", "Cancelled"] }, 1, 0],
+            },
+          },
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          totalOrders: 1,
+          pendingOrders: 1,
+          completedOrders: 1,
+          cancelledOrders: 1,
+        },
+      },
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      data: statistics || {
+        totalOrders: 0,
+        pendingOrders: 0,
+        completedOrders: 0,
+        cancelledOrders: 0,
+      },
+    });
+  } catch (error) {
+    console.error("Get order statistics error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to fetch order statistics.",
     });
   }
 };

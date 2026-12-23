@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router";
+import { apiUrl } from "../../utils/api";
 
 function ProtectedAdmin({ children }) {
     const [isAdmin, setIsAdmin] = useState(false);
@@ -12,7 +13,7 @@ function ProtectedAdmin({ children }) {
         async function checkAdmin() {
             try {
                 const response = await fetch(
-                    "http://localhost:8000/api/users/admin/me",
+                    apiUrl("/api/users/admin/me"),
                     {
                         credentials: "include"
                     }

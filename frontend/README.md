@@ -1,5 +1,14 @@
 # React + Vite
 
+## Backend URL
+
+The frontend reads `VITE_API_BASE_URL` when Vite builds the app. It defaults to
+`http://localhost:8000` for local development. The Dockerfile defaults it to
+`http://localhost:8001` for browser access to the mapped backend container port;
+override it at build time with `--build-arg VITE_API_BASE_URL=<backend-url>` when
+needed. Set `VITE_API_BASE_URL` in the Vercel project build environment to the
+backend URL used by that deployment.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

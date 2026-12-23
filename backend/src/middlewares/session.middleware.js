@@ -2,7 +2,6 @@
 import session from "express-session";
 import MongoStore from "connect-mongo";
 import process from "node:process";
-import { DB_NAME } from "../constants.js";
 
 const sessionMiddleware = session({
     secret: process.env.SESSION_SECRET,
@@ -10,7 +9,7 @@ const sessionMiddleware = session({
     saveUninitialized: false,
 
     store: MongoStore.create({
-        mongoUrl: `${process.env.MONGODB_URI}/${DB_NAME}`,
+        mongoUrl: process.env.MONGODB_URI,
         collectionName: "sessions",
         ttl: 24 * 60 * 60
     }),

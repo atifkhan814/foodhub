@@ -1,8 +1,9 @@
 
 import { useEffect, useState } from 'react';
 import { FoodContext } from './FoodContextObject';
+import { apiUrl } from '../../utils/api';
 
-const API_URL = 'http://localhost:8000/api/foods';
+const API_URL = apiUrl('/api/foods');
 
 // Convert backend food data into the format used by React components.
 function formatFood(food) {

@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import toast from 'react-hot-toast';
 import { CartContext } from './CartContextObject';
+import { apiUrl } from '../utils/api';
 
 const CART_KEY = 'foodhub_cart';
 
@@ -50,7 +51,7 @@ export function CartProvider({ children }) {
   async function addToCart(food) {
     try {
       const response = await fetch(
-        'http://localhost:8000/api/users/me',
+        apiUrl('/api/users/me'),
         {
           method: 'GET',
           credentials: 'include',

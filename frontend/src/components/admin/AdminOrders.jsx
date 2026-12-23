@@ -24,8 +24,9 @@ import {
 } from 'lucide-react';
 
 import './AdminOrders.css';
+import { apiUrl } from '../../utils/api';
 
-const API_URL = 'http://localhost:8000/api/orders';
+const API_URL = apiUrl('/api/orders');
 
 const orderStatuses = [
   'Pending',

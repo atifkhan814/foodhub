@@ -6,7 +6,7 @@ import { Server } from "socket.io";
 
 import connectDB from "./db/index.js";
 import User from "./models/User.models.js";
-import app from "./app.js";
+import app, { allowedFrontendOrigins } from "./app.js";
 import sessionMiddleware from "./middlewares/session.middleware.js";
 import initializeChatSocket from "./sockets/chat.socket.js";
 
@@ -24,7 +24,7 @@ const httpServer = createServer(app);
 
 const io = new Server(httpServer, {
     cors: {
-        origin: "http://localhost:5173",
+        origin: allowedFrontendOrigins,
         credentials: true,
         methods: ["GET", "POST"]
     }

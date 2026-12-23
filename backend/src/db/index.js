@@ -1,13 +1,18 @@
 
 import mongoose from "mongoose";
 import process from "node:process";
-import { DB_NAME } from "../constants.js";
 
 const connectDB = async () => {
   try {
-    const connectionInstance = await mongoose.connect(
-      `${process.env.MONGODB_URI}/${DB_NAME}`
-    );
+    const uri = process.env.MONGODB_URI;
+
+    if (!uri) {
+      throw new Error("MONGODB_URI is not defined");
+    }
+
+    const connectionInstance = await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: 15000,
+    });
 
     console.log(
       `MongoDB connected: ${connectionInstance.connection.host}`
@@ -21,4 +26,3 @@ const connectDB = async () => {
 };
 
 export default connectDB;
-

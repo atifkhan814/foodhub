@@ -11,9 +11,10 @@ import {
 import toast from "react-hot-toast";
 
 import { adminSocket as socket } from "../../socket/socket";
+import { apiUrl } from "../../utils/api";
 import "./AdminChat.css";
 
-const API_URL = "http://localhost:8000/api/chat";
+const API_URL = apiUrl("/api/chat");
 
 function AdminChat() {
     const [conversations, setConversations] = useState([]);

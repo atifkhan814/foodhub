@@ -10,8 +10,9 @@ import {
 } from "lucide-react";
 
 import "./MyOrders.css";
+import { apiUrl } from "../../utils/api";
 
-const API_URL = "http://localhost:8000/api/orders/my-orders";
+const API_URL = apiUrl("/api/orders/my-orders");
 
 const orderSteps = [
   "Pending",

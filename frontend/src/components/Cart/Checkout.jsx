@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useCart } from '../../context/useCart';
 import toast from 'react-hot-toast';
+import { apiUrl } from '../../utils/api';
 import './Checkout.css';
 
 function Checkout({ cartitems = [] }) {
@@ -218,7 +219,7 @@ function Checkout({ cartitems = [] }) {
     try {
       // STEP 1: Create the order
       const response = await fetch(
-        'http://localhost:8000/api/orders',
+        apiUrl('/api/orders'),
         {
           method: 'POST',
           credentials: 'include',
@@ -267,7 +268,7 @@ function Checkout({ cartitems = [] }) {
           : 'failure';
 
         const paymentResponse = await fetch(
-          'http://localhost:8000/api/payments/demo',
+          apiUrl('/api/payments/demo'),
           {
             method: 'POST',
             credentials: 'include',

@@ -13,9 +13,15 @@ import sessionMiddleware from "./middlewares/session.middleware.js";
 
 const app = express();
 
+export const allowedFrontendOrigins = [
+    "http://localhost:5173",
+    "http://localhost:8080",
+    "https://foodhub-s-nine.vercel.app"
+];
+
 // Allow requests from our frontend
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: allowedFrontendOrigins,
     credentials: true
 }));
 

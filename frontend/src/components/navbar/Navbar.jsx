@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 
 import CartButton from './CartButton';
 import MyOrders from '../MyOrders/MyOrders';
+import { apiUrl } from '../../utils/api';
 import './Navbar.css';
 
 function Navbar({ cartCount }) {
@@ -22,7 +23,7 @@ function Navbar({ cartCount }) {
     async function updateCurrentUser() {
       try {
         const response = await fetch(
-          'http://localhost:8000/api/users/me',
+          apiUrl('/api/users/me'),
           {
             method: 'GET',
             credentials: 'include',
@@ -78,7 +79,7 @@ function Navbar({ cartCount }) {
   async function handleLogout() {
     try {
       const response = await fetch(
-        'http://localhost:8000/api/users/logout',
+        apiUrl('/api/users/logout'),
         {
           method: 'POST',
           credentials: 'include',

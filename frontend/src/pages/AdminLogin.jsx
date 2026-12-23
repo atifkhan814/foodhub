@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { apiUrl } from '../utils/api';
 import './AdminLogin.css';
 
 function AdminLogin() {
@@ -19,7 +20,7 @@ function AdminLogin() {
 
     try {
       const response = await fetch(
-        'http://localhost:8000/api/users/admin-login',
+        apiUrl('/api/users/admin-login'),
         {
           method: 'POST',
           headers: {

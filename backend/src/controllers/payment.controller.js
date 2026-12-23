@@ -1,5 +1,5 @@
 
-import Order from "../models/order.models.js";
+import Order from "../models/Order.models.js";
 
 // Process a demo payment
 export const processDemoPayment = async (req, res) => {

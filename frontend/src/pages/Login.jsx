@@ -1,6 +1,7 @@
 
 import { useNavigate } from 'react-router';
 import toast from 'react-hot-toast';
+import { apiUrl } from '../utils/api';
 
 import './Login.css';
 
@@ -16,7 +17,7 @@ function Login() {
     const password = formData.get('password');
 
     try {
-      const response = await fetch('http://localhost:8000/api/users/login', {
+      const response = await fetch(apiUrl('/api/users/login'), {
         method: 'POST',
         credentials: 'include',
         headers: {

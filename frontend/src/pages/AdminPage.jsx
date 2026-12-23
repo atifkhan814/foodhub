@@ -9,6 +9,7 @@ import AdminChat from '../components/admin/AdminChat';
 import './AdminPage.css';
 import { useLocation, useNavigate } from 'react-router';
 import toast from 'react-hot-toast';
+import { apiUrl } from '../utils/api';
 
 import {
     LayoutDashboard,
@@ -53,7 +54,7 @@ function AdminPage() {
     async function handleLogout() {
         try {
             const response = await fetch(
-                'http://localhost:8000/api/users/admin/logout',
+                apiUrl('/api/users/admin/logout'),
                 {
                     method: 'POST',
                     credentials: 'include',

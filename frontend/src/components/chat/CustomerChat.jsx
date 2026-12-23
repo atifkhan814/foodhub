@@ -11,9 +11,10 @@ import {
 import toast from "react-hot-toast";
 
 import { customerSocket as socket } from "../../socket/socket";
+import { apiUrl } from "../../utils/api";
 import "./CustomerChat.css";
 
-const API_URL = "http://localhost:8000/api/chat";
+const API_URL = apiUrl("/api/chat");
 
 const CustomerChat = () => {
 

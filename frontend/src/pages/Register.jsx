@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router';
+import { apiUrl } from '../utils/api';
 import './Register.css';
 
 function Register() {
@@ -20,7 +21,7 @@ function Register() {
     }
 
     try {
-      const response = await fetch('http://localhost:8000/api/users/register', {
+      const response = await fetch(apiUrl('/api/users/register'), {
         method: 'POST',
         credentials: 'include',
         headers: {
